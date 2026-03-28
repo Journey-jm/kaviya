@@ -1,56 +1,64 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 const App = () => {
-    const [password, setPassword] = React.useState('');
-    const [isAuthenticated, setIsAuthenticated] = React.useState(false);
-    const [language, setLanguage] = React.useState('en');
+    const [password, setPassword] = useState('');
+    const [isPasswordCorrect, setIsPasswordCorrect] = useState(false);
+    const [language, setLanguage] = useState('English');
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        // Simple password check (replace with a more secure method in a real app)
-        if (password === 'kaviya123') {
-            setIsAuthenticated(true);
+    const checkPassword = () => {
+        if (password === '21/08/2002') {
+            setIsPasswordCorrect(true);
         } else {
-            alert('Incorrect password!');
+            alert('Incorrect Password');
         }
     };
 
-    if (!isAuthenticated) {
-        return (
-            <div style={{ textAlign: 'center', marginTop: '50px' }}>
-                <h1 style={{ color: 'red', fontFamily: 'cursive' }}>Romantic Webpage</h1>
-                <form onSubmit={handleSubmit}>
-                    <input 
-                        type='password' 
-                        placeholder='Enter Password' 
-                        value={password} 
-                        onChange={(e) => setPassword(e.target.value)}
-                        style={{ padding: '10px', margin: '10px'}}
-                    />
-                    <button type='submit' style={{ padding: '10px 20px' }}>Submit</button>
-                </form>
-            </div>
-        );
-    }
-    
     const toggleLanguage = () => {
-        setLanguage(prev => (prev === 'en' ? 'tn' : 'en'));
+        setLanguage(language === 'English' ? 'Tanglish' : 'English');
     };
-    
+
     return (
-        <div style={{ padding: '20px', backgroundColor: '#f0e7e5' }}>
-            <button onClick={toggleLanguage} style={{ marginBottom: '20px'}}>
-                {language === 'en' ? 'Switch to Tanglish' : 'Switch to English'}
-            </button>
-            <h2 style={{ color: 'blue' }}>
-                {language === 'en' ? 'A Love Letter to Kaviya' : 'Kaviya kku oru kaadhal pa.Man'},
-            </h2>
-            <p style={{ fontStyle: 'italic' }}>
-                {language === 'en'
-                ? "Dearest Kaviya,\n                In this vast universe, my heart finds its home in you. Your laughter is the music of my soul, and your joy is the purpose of my existence.\n                Forever yours,\n                Your Love"
-                : "Enathu Kanniyin moochu,\n                idhu ulagaiyum thodarnthu, en manadhil unmai! Un mozhi enge un kanavil, un vaazhkai en adhisaya!\n                Kaalai maariyathai naamin,\n                Un karaiyil, unnai thaane paathai."
-                }
-            </p>
+        <div style={{
+            background: 'linear-gradient(to bottom right, #FFC0CB, #FF69B4)',
+            height: '100vh',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            color: '#fff'
+        }}>
+            {!isPasswordCorrect ? (
+                <div>
+                    <input
+                        type='password'
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        placeholder='Enter password'
+                        style={{ padding: '10px', margin: '10px', borderRadius: '5px' }}
+                    />
+                    <button onClick={checkPassword} style={{ padding: '10px', borderRadius: '5px' }}>Submit</button>
+                </div>
+            ) : (
+                <div style={{ textAlign: 'center' }}>
+                    <h1>{language === 'English' ? 'Welcome!' : 'Terrikku Avaru!'}</h1>
+                    <button onClick={toggleLanguage} style={{ padding: '10px', borderRadius: '5px' }}>
+                        {language === 'English' ? 'Switch to Tanglish' : 'Tanglish-la poga!'}
+                    </button>
+                    <div style={{ marginTop: '20px' }}>
+                        <div style={{ margin: '20px', padding: '20px', border: '1px solid #fff', borderRadius: '10px' }}>
+                            <h2>Requests</h2>
+                            <p>Contact: <span style={{color: '#FFD700'}}>Your Name</span></p>
+                        </div>
+                        <div style={{ margin: '20px', padding: '20px', border: '1px solid #fff', borderRadius: '10px' }}>
+                            <h2>Blessings</h2>
+                            <p>Contact: <span style={{color: '#FFD700'}}>Your Name</span></p>
+                        </div>
+                    </div>
+                </div>
+            )}
+            <div style={{ position: 'absolute', bottom: '10px', left: '10px' }}>
+                <p>☁️💖 🐼 💖 🐦☁️</p>
+            </div>
         </div>
     );
 };
